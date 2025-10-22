@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  test-runner:
+    build: .
+    container_name: effective-mobile-tests
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./test-results:/app/test-results
+    environment:
+      - PYTHONPATH=/app
+
+networks:
+  test-network:
+    driver: bridge
